@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dwbuvpstfvuka"]
+
+[ext_resource type="Script" uid="uid://dfurlvrh4awlq" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bx3w3rvcrues3" path="res://scripts/smooth_camera_arm.gd" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://bagtrujiajiw4" path="res://scenes/player/health_component.tscn" id="2_p47bc"]
+[ext_resource type="PackedScene" uid="uid://b6a8owuwk1ina" path="res://scenes/player/rig.tscn" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://01lqliscr40e" path="res://scenes/player/attack_cast.gd" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://8o47w8ae6uob" path="res://scenes/player/area_attack.tscn" id="6_75vfm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+height = 1.8000001
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_3vyb7"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1926176852]
+collision_layer = 2
+collision_mask = 61
+script = ExtResource("1_3vyb7")
+animation_decay = 10.0
+
+[node name="HealthComponent" parent="." unique_id=954018894 instance=ExtResource("2_p47bc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2016797209]
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="SmoothCameraArm" type="SpringArm3D" parent="." unique_id=927682899 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.9063079, 0.42261833, 0, -0.42261833, 0.9063079, 0, 2, 0)
+collision_mask = 62
+shape = SubResource("SeparationRayShape3D_3vyb7")
+spring_length = 5.0
+script = ExtResource("2_g2els")
+target = NodePath("../HorizontalPivot/VerticalPivot")
+
+[node name="Camera3D" type="Camera3D" parent="SmoothCameraArm" unique_id=1281560619]
+
+[node name="HorizontalPivot" type="Node3D" parent="." unique_id=1574961998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="VerticalPivot" type="Node3D" parent="HorizontalPivot" unique_id=729672205]
+
+[node name="RigPivot" type="Node3D" parent="." unique_id=1011590274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+
+[node name="Rig" parent="RigPivot" unique_id=99014487 instance=ExtResource("3_qhqgy")]
+
+[node name="Skeleton3D" parent="RigPivot/Rig/CharacterRig/GameRig" parent_id_path=PackedInt32Array(99014487, 2091263126, 1037397783) index="0" unique_id=1909100488]
+bones/0/position = Vector3(0.039882958, 0.8651498, 0.008644816)
+bones/1/rotation = Quaternion(-0.048171423, 0.0022153591, 0.035552382, 0.9982037)
+bones/2/rotation = Quaternion(0.021736803, -0.002555949, -0.05377932, 0.99831295)
+bones/3/position = Vector3(7.1610478e-09, 0.17824763, 6.146729e-08)
+bones/3/rotation = Quaternion(-0.2548496, -0.0045036776, 0.016120723, 0.96683586)
+bones/4/rotation = Quaternion(0.4314602, 0.0075503355, 0.05869957, 0.9001885)
+bones/6/rotation = Quaternion(-0.19230494, -0.009273471, -0.056700423, 0.9796519)
+bones/7/position = Vector3(0.039882924, 0.8651497, 0.008644909)
+bones/8/position = Vector3(0.039882913, 0.8651497, 0.008644837)
+bones/9/position = Vector3(0.17102663, 0.93045026, 0.025644403)
+bones/9/rotation = Quaternion(0.9644783, -0.00028165246, -0.025174692, 0.26295966)
+bones/10/position = Vector3(-9.5151655e-09, 0.26235947, 4.1343434e-08)
+bones/10/rotation = Quaternion(4.6760082e-08, -0.0073290705, 1.43588075e-08, 0.99997324)
+bones/11/position = Vector3(-1.0084184e-08, 0.2623594, 1.9292479e-10)
+bones/11/rotation = Quaternion(0.79192185, -0.0073295105, 0.009536759, 0.6105041)
+bones/12/position = Vector3(-6.777193e-09, 0.22224005, 1.0725557e-08)
+bones/12/rotation = Quaternion(-1.0166421e-08, 0.0017593974, 3.1902932e-08, 0.99999845)
+bones/13/position = Vector3(-2.8759743e-09, 0.22224014, 3.3562735e-08)
+bones/13/rotation = Quaternion(-0.6285186, 0.021928666, -0.03813069, 0.77654976)
+bones/15/position = Vector3(-0.09126074, 0.93045044, 0.02564441)
+bones/15/rotation = Quaternion(0.98152286, 0.0076867575, 0.027645359, 0.18918163)
+bones/16/position = Vector3(1.2443344e-08, 0.26422313, -2.914972e-08)
+bones/16/rotation = Quaternion(7.487663e-09, 0.005645798, -2.6442962e-10, 0.9999841)
+bones/17/position = Vector3(-3.291876e-09, 0.2642232, 9.150234e-09)
+bones/17/rotation = Quaternion(0.49412724, 0.0056451834, -0.0032064705, 0.86936533)
+bones/18/position = Vector3(-2.2945697e-08, 0.22420675, -7.788286e-09)
+bones/18/rotation = Quaternion(-1.2332002e-08, -0.012264532, -2.3565308e-08, 0.9999248)
+bones/19/position = Vector3(-8.539789e-09, 0.22420667, 7.2154833e-09)
+bones/19/rotation = Quaternion(-0.76285076, -0.031884972, 0.01894855, 0.6455099)
+bones/21/position = Vector3(0.05466204, 1.3547884, 0.14481862)
+bones/21/rotation = Quaternion(-0.45004606, -0.25758696, -0.42669877, 0.7409695)
+bones/22/position = Vector3(0.2214773, 1.3959398, 0.09090489)
+bones/22/rotation = Quaternion(-0.102105275, 0.06788632, 0.9898036, -0.07249009)
+bones/23/rotation = Quaternion(2.1988482e-08, -0.081514776, 3.2453663e-08, 0.99667215)
+bones/24/rotation = Quaternion(0.61136377, -0.081523366, -0.32321057, 0.7177209)
+bones/25/rotation = Quaternion(-9.761155e-08, 0.045268737, 1.0556052e-08, 0.9989749)
+bones/26/rotation = Quaternion(0.014535495, 0.045007516, -0.27496797, 0.96028936)
+bones/46/position = Vector3(0.018176895, 1.354925, 0.14469934)
+bones/46/rotation = Quaternion(-0.4504536, 0.256877, 0.42249566, 0.74337286)
+bones/47/position = Vector3(-0.14798729, 1.3973222, 0.08969706)
+bones/47/rotation = Quaternion(-0.030089721, -0.2078258, 0.96663016, 0.1467284)
+bones/48/rotation = Quaternion(7.775449e-08, 0.08172116, 1.06237216e-07, 0.9966553)
+bones/49/rotation = Quaternion(0.33587983, 0.081724435, 0.20657857, 0.91533124)
+bones/50/rotation = Quaternion(-1.3076339e-08, -0.026944812, -5.8705123e-08, 0.99963695)
+bones/51/rotation = Quaternion(0.06744128, -0.026695414, -0.0125929145, 0.99728656)
+bones/71/position = Vector3(0.15673947, 1.290643, 0.05967172)
+bones/71/rotation = Quaternion(-0.00040962256, 0.51845264, 0.8551029, 0.0024207514)
+bones/72/position = Vector3(-0.08383154, 1.2915425, 0.058885287)
+bones/72/rotation = Quaternion(-0.00040962244, 0.51845264, 0.8551029, 0.0024207511)
+
+[node name="RightHandBone" parent="RigPivot/Rig" index="2" unique_id=1948169816]
+transform = Transform3D(-0.97210455, -0.12155135, -0.20059463, 0.011762215, -0.8794258, 0.475891, -0.23425333, 0.46025625, 0.8563231, -0.24210754, 0.9117833, 0.06042267)
+
+[node name="BoneAttachment3D" parent="RigPivot/Rig" index="3" unique_id=469296299]
+transform = Transform3D(-0.5439018, -0.79664755, 0.26367396, 0.16151115, 0.20895837, 0.9644949, -0.82345945, 0.5671767, 0.015014559, 0.15774749, 1.1303174, 0.3601141)
+
+[node name="RayAttachment" type="BoneAttachment3D" parent="RigPivot/Rig" unique_id=918907433]
+transform = Transform3D(-0.97210455, -0.12155135, -0.20059463, 0.011762215, -0.8794258, 0.475891, -0.23425333, 0.46025625, 0.8563231, -0.24210754, 0.9117833, 0.06042267)
+bone_name = "DEF-hand.R"
+bone_idx = 51
+use_external_skeleton = true
+external_skeleton = NodePath("../CharacterRig/GameRig/Skeleton3D")
+
+[node name="AttackCast" type="RayCast3D" parent="RigPivot/Rig/RayAttachment" unique_id=676422286]
+unique_name_in_owner = true
+transform = Transform3D(0.030153727, -0.17101008, 0.9848076, 0.9848077, 0.17364831, -2.1551894e-09, -0.17101023, 0.96984607, 0.17364821, -0.022, 0.07, -0.052)
+target_position = Vector3(0, 1, 0)
+collision_mask = 24
+script = ExtResource("4_dqkch")
+
+[node name="AreaAttack" parent="RigPivot" unique_id=1267257094 instance=ExtResource("6_75vfm")]
+target_position = Vector3(0, 1, 1)
+collision_mask = 16
+
+[connection signal="defeat" from="HealthComponent" to="." method="_on_health_component_defeat"]
+[connection signal="heavy_attack" from="RigPivot/Rig" to="." method="_on_rig_heavy_attack"]
+
+[editable path="RigPivot/Rig"]
+[editable path="RigPivot/Rig/CharacterRig"]
